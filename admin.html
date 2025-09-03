@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Encuestas 🔥💀</title>
+<style>
+body { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #fff; font-family:'Arial Black', sans-serif; padding:40px; }
+.container { background:#1c1c1c; border-radius:25px; padding:30px; max-width:1000px; margin:auto; box-shadow:0 0 30px #ff3d00; }
+h1 { color:#ff3d00; margin-bottom:20px; text-align:center; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { border:1px solid #ff3d00; padding:12px; text-align:left; }
+th { background:#ff3d00; color:#1c1c1c; }
+input[type="text"]{ padding:10px; border-radius:12px; border:none; width:100%; margin-bottom:20px; background:#2c2c2c; color:#fff; }
+button { padding:12px 25px; border-radius:12px; border:none; background:#ff3d00; color:#fff; cursor:pointer; margin-top:10px; margin-right:10px; }
+button:hover { background:#ff6f00; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Admin Encuestas</h1>
+<input type="text" id="buscar" placeholder="Buscar por nombre..." onkeyup="filtrar()">
+<table id="tablaEncuestas">
+  <thead>
+    <tr>
+      <th>Nombre</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th>
+      <th>P5</th><th>P6</th><th>P7</th><th>P8</th><th>Opinión 1</th><th>Opinión 2</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<button onclick="descargarExcel()">📥 Descargar Excel (simulado)</button>
+<button onclick="borrarRespuestas()">🗑️ Borrar todas las respuestas</button>
+</div>
+
+<script>
+async function cargarEncuestas(){
+  const tbody = document.querySelector('#tablaEncuestas tbody');
+  tbody.innerHTML = '';
+  try {
+    const res = await fetch('/api/encuestas');
+    const encuestas = await res.json();
+    encuestas.forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${e.nombre}</td>
+        <td>${e.p1}</td>
+        <td>${e.p2}</td>
+        <td>${e.p3}</td>
+        <td>${e.p4}</td>
+        <td>${e.p5}</td>
+        <td>${e.p6}</td>
+        <td>${e.p7}</td>
+        <td>${e.p8}</td>
+        <td>${e.opinion1}</td>
+        <td>${e.opinion2}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  } catch(err){
+    console.error(err);
+  }
+}
+
+async function borrarRespuestas(){
+  if(confirm('⚠️ ¿Borrar todas las respuestas?')){
+    try {
+      await fetch('/api/encuestas', {method:'PUT'});
+      cargarEncuestas();
+    } catch(err){
+      alert('Error borrando encuestas');
+    }
+  }
+}
+
+cargarEncuestas();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta Colegio 🔥💀</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial Black', sans-serif; }
+body { 
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+  color: #fff; 
+  display:flex; 
+  justify-content:center; 
+  min-height:100vh; 
+  overflow:auto; 
+  padding:40px 0;
+}
+.container {
+  background: #1c1c1c; 
+  border-radius: 25px; 
+  padding: 40px; 
+  width: 95%; 
+  max-width: 700px; 
+  text-align: center;
+  box-shadow: 0 0 40px #ff3d00;
+  animation: fadeIn 1.5s ease forwards;
+}
+@keyframes fadeIn { from {opacity:0; transform: scale(0.8);} to {opacity:1; transform: scale(1);} }
+@keyframes pulse { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.1);} }
+@keyframes slideIn { from {opacity:0; transform: translateY(50px);} to {opacity:1; transform: translateY(0);} }
+h1 { font-size:2.5em; color:#ff3d00; margin-bottom:20px; text-shadow: 2px 2px #000; }
+p { font-size:1.2em; margin-bottom:15px; color:#fff; }
+.btn-start {
+  padding: 15px 40px; font-size:1.5em; background: #ff3d00; border:none; border-radius:15px; color:#fff; cursor:pointer; box-shadow: 0 0 20px #ff3d00; animation: pulse 2s infinite;
+}
+.btn-start:hover { transform: scale(1.1); }
+form { display:none; text-align:left; animation: slideIn 1s ease forwards; margin-top:20px; }
+label { display:block; margin-bottom:10px; font-size:1.1em; }
+fieldset { border:2px solid #ff3d00; border-radius:15px; padding:20px; margin-bottom:25px; background:#2c2c2c; }
+legend { font-size:1.2em; font-weight:bold; color:#ff6f00; margin-bottom:10px; }
+.custom-radio label { display:inline-block; margin:8px 10px 8px 0; }
+.custom-radio input { display:none; }
+.custom-radio span { display:inline-block; padding:15px 25px; border-radius:12px; cursor:pointer; background:#1c1c1c; border:2px solid #ff3d00; transition: all 0.3s ease; text-align:center; min-width:120px; }
+.custom-radio input:checked + span { background:#ff3d00; color:#1c1c1c; transform: scale(1.15); box-shadow: 0 0 15px #ff6f00; }
+.custom-text input, .custom-textarea textarea { width:100%; padding:15px; border-radius:12px; border:none; background:#2c2c2c; color:#fff; font-size:1em; margin-top:5px; }
+.custom-textarea textarea { resize:none; height:90px; }
+.submit-btn { display:block; width:100%; padding:18px; font-size:1.3em; background:#ff3d00; border:none; border-radius:15px; cursor:pointer; color:#fff; text-shadow: 1px 1px #000; transition: all 0.3s; margin-top:15px;}
+.submit-btn:hover { transform: scale(1.05); background:#ff6f00; }
+#mensajeExito {
+  display:none; background:#00c853; color:#fff; padding:15px; margin-bottom:20px; border-radius:12px; text-align:center; font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="inicio">
+  <h1>💀 Encuesta Escolar 🔥</h1>
+  <p style="color:#ff6f00; font-size:1.2em; margin-bottom:10px;">
+    Hecho por: Juan Jose Correa Zapata | Pablo Botero 8-1
+  </p>
+  <p>Listo para empezar? Presiona comenzar</p>
+  <button class="btn-start" onclick="startSurvey()">💥 COMENZAR 💥</button>
+</div>
+
+<form id="encuesta" onsubmit="enviarEncuesta(event)">
+  <div id="mensajeExito">✅ Encuesta enviada con éxito!</div>
+  <div class="custom-text">
+    <label>Nombre/s:</label>
+    <input type="text" placeholder="Escribe tu nombre..." required>
+  </div>
+
+  <!-- Preguntas p1 a p8 -->
+  <fieldset class="custom-radio">
+    <legend>1️⃣ Cómo te comportas en el descanso</legend>
+    <label><input type="radio" name="p1" required><span>Muy Bien 🌞</span></label>
+    <label><input type="radio" name="p1"><span>Bien 🌤️</span></label>
+    <label><input type="radio" name="p1"><span>Regular ☁️</span></label>
+    <label><input type="radio" name="p1"><span>Mal 🌧️</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>2️⃣ Cómo te comportas en el salón</legend>
+    <label><input type="radio" name="p2" required><span>Muy Bien 🌟</span></label>
+    <label><input type="radio" name="p2"><span>Bien ✨</span></label>
+    <label><input type="radio" name="p2"><span>Regular 🌙</span></label>
+    <label><input type="radio" name="p2"><span>Mal 🪐</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>3️⃣ Cómo te comportas en actos cívicos o eventos del colegio</legend>
+    <label><input type="radio" name="p3" required><span>Muy Bien 🏆</span></label>
+    <label><input type="radio" name="p3"><span>Bien 🏅</span></label>
+    <label><input type="radio" name="p3"><span>Regular 🎗️</span></label>
+    <label><input type="radio" name="p3"><span>Mal ❌</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>4️⃣ Cómo tratas a tus compañeros</legend>
+    <label><input type="radio" name="p4" required><span>Muy Bien ❤️</span></label>
+    <label><input type="radio" name="p4"><span>Bien 💛</span></label>
+    <label><input type="radio" name="p4"><span>Más o Menos 🧡</span></label>
+    <label><input type="radio" name="p4"><span>Mal 💔</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>5️⃣ Cómo tratas a tus docentes</legend>
+    <label><input type="radio" name="p5" required><span>Muy Bien 🎓</span></label>
+    <label><input type="radio" name="p5"><span>Bien 📘</span></label>
+    <label><input type="radio" name="p5"><span>Regular 📗</span></label>
+    <label><input type="radio" name="p5"><span>Mal 📕</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>6️⃣ Cuidar tus útiles personales</legend>
+    <label><input type="radio" name="p6" required><span>Muy Bien 🖊️</span></label>
+    <label><input type="radio" name="p6"><span>Bien ✏️</span></label>
+    <label><input type="radio" name="p6"><span>Regular 📒</span></label>
+    <label><input type="radio" name="p6"><span>Mal 📎</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>7️⃣ Cuidas los espacios del colegio</legend>
+    <label><input type="radio" name="p7" required><span>Sí 🌳</span></label>
+    <label><input type="radio" name="p7"><span>No 🗑️</span></label>
+  </fieldset>
+
+  <fieldset class="custom-radio">
+    <legend>8️⃣ Mantienes aseado el aula</legend>
+    <label><input type="radio" name="p8" required><span>Mucho 🧹</span></label>
+    <label><input type="radio" name="p8"><span>Regular 🧼</span></label>
+    <label><input type="radio" name="p8"><span>Poco 🪣</span></label>
+  </fieldset>
+
+  <div class="custom-textarea">
+    <label>1️⃣ Qué opinas sobre la disciplina en el aula</label>
+    <textarea placeholder="Escribe tu respuesta aquí..."></textarea>
+  </div>
+
+  <div class="custom-textarea">
+    <label>2️⃣ Cómo tú o ustedes se portan en el aula</label>
+    <textarea placeholder="Escribe tu respuesta aquí..."></textarea>
+  </div>
+
+    <button type="submit" class="submit-btn">🔥 Enviar Encuesta 🔥</button>
+</form>
+
+<script>
+function startSurvey() {
+  document.getElementById('inicio').style.display = 'none';
+  const form = document.getElementById('encuesta');
+  form.style.display = 'block';
+  form.style.animation = 'slideIn 1s ease forwards';
+}
+
+async function enviarEncuesta(event){
+  event.preventDefault();
+  const form = document.getElementById('encuesta');
+  const datos = {
+    nombre: form.querySelector('input[type=text]').value,
+    p1: form.querySelector('input[name=p1]:checked')?.nextSibling.textContent,
+    p2: form.querySelector('input[name=p2]:checked')?.nextSibling.textContent,
+    p3: form.querySelector('input[name=p3]:checked')?.nextSibling.textContent,
+    p4: form.querySelector('input[name=p4]:checked')?.nextSibling.textContent,
+    p5: form.querySelector('input[name=p5]:checked')?.nextSibling.textContent,
+    p6: form.querySelector('input[name=p6]:checked')?.nextSibling.textContent,
+    p7: form.querySelector('input[name=p7]:checked')?.nextSibling.textContent,
+    p8: form.querySelector('input[name=p8]:checked')?.nextSibling.textContent,
+    opinion1: form.querySelectorAll('textarea')[0].value,
+    opinion2: form.querySelectorAll('textarea')[1].value
+  };
+
+  try{
+    await fetch('/api/encuestas', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(datos)
+    });
+    const mensaje = document.getElementById('mensajeExito');
+    mensaje.style.display='block';
+    mensaje.scrollIntoView({behavior:'smooth'});
+    form.reset();
+  } catch(err){
+    alert('Error enviando la encuesta');
+  }
+}
+</script>
+
+</body>
+</html>
